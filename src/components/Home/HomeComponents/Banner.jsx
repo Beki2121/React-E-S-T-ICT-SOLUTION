@@ -1,9 +1,53 @@
-import React from "react";
-import { Link } from "react-router-dom"; 
+import React, { useEffect } from "react"; // useEffect imported
+import { Link } from "react-router-dom";
 import backgroundImage1 from "../../../assets/images/slider-main/data-center-1234.jpeg";
 import backgroundImage2 from "../../../assets/images/slider-main/Data-center-planing.jpeg";
 import backgroundImage3 from "../../../assets/images/slider-main/E-N-S.jpeg";
 function Banner() {
+  useEffect(() => {
+    // Slick initialization logic
+    const slickOptions = {
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      autoplay: true,
+      dots: true,
+      speed: 600,
+      arrows: true,
+      prevArrow:
+        '<button type="button" class="carousel-control left" aria-label="carousel-control"><i class="fas fa-chevron-left"></i></button>',
+      nextArrow:
+        '<button type="button" class="carousel-control right" aria-label="carousel-control"><i class="fas fa-chevron-right"></i></button>',
+    };
+
+    const carouselElement = $(".banner-carousel.banner-carousel-1");
+
+    if (carouselElement.length && typeof carouselElement.slick === "function") {
+      carouselElement.slick(slickOptions);
+      if (typeof carouselElement.slickAnimation === "function") {
+        carouselElement.slickAnimation();
+      } else {
+        console.warn(
+          "SlickAnimation is not available on the carousel element."
+        );
+      }
+    } else {
+      console.warn(
+        "Slick carousel element not found or slick is not a function."
+      );
+    }
+
+    // Cleanup function
+    return () => {
+      if (
+        carouselElement.length &&
+        typeof carouselElement.slick === "function" &&
+        carouselElement.hasClass("slick-initialized")
+      ) {
+        carouselElement.slick("unslick");
+      }
+    };
+  }, []); // Empty dependency array
+
   return (
     <>
       <div
@@ -230,7 +274,6 @@ function Banner() {
           </div>
         </div>
       </section>
-      
     </>
   );
 }

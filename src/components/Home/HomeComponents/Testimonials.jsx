@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react"; // useEffect imported
 import client1 from "../../../assets/images/HappyClients/insa.jpg";
 import client2 from "../../../assets/images/HappyClients/osta.jpg";
 import client3 from "../../../assets/images/HappyClients/gondar.jpg";
@@ -37,6 +37,37 @@ const happyClients = [
 ];
 
 function Testimonials() {
+  useEffect(() => {
+    // Slick initialization logic
+    const slickOptions = {
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      dots: true,
+      speed: 600,
+      arrows: false,
+    };
+
+    const carouselElement = $(".testimonial-slide");
+    if (carouselElement.length && typeof carouselElement.slick === "function") {
+      carouselElement.slick(slickOptions);
+    } else {
+      console.warn(
+        "Slick element '.testimonial-slide' not found or slick is not a function in Testimonials.jsx"
+      );
+    }
+
+    // Cleanup function
+    return () => {
+      if (
+        carouselElement.length &&
+        typeof carouselElement.slick === "function" &&
+        carouselElement.hasClass("slick-initialized")
+      ) {
+        carouselElement.slick("unslick");
+      }
+    };
+  }, []); // Empty dependency array
+
   return (
     <>
       {/* Testimonials and Happy Clients Section */}

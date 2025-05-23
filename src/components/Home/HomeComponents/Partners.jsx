@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react"; // useEffect imported
 import ciscoLogo from "../../../assets/Images/clients/Cisco.png";
 import huaweiLogo from "../../../assets/images/clients/Huawei.jpeg";
 import microsoftLogo from "../../../assets/images/clients/Microsoft.jpg";
@@ -12,6 +12,43 @@ import hikvisionLogo from "../../../assets/images/clients/Hikvision.jpeg";
 import dahuaLogo from "../../../assets/images/clients/dahua.jpeg";
 
 function Partners() {
+  useEffect(() => {
+    // Slick initialization logic
+    const slickOptions = {
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 1000,
+      arrows: true,
+      dots: true,
+      responsive: [
+        { breakpoint: 992, settings: { slidesToShow: 4 } },
+        { breakpoint: 768, settings: { slidesToShow: 2 } },
+        { breakpoint: 576, settings: { slidesToShow: 1 } },
+      ],
+    };
+
+    const carouselElement = $(".all-clients.slider");
+    if (carouselElement.length && typeof carouselElement.slick === "function") {
+      carouselElement.slick(slickOptions);
+    } else {
+      console.warn(
+        "Slick element '.all-clients.slider' not found or slick is not a function in Partners.jsx"
+      );
+    }
+
+    // Cleanup function
+    return () => {
+      if (
+        carouselElement.length &&
+        typeof carouselElement.slick === "function" &&
+        carouselElement.hasClass("slick-initialized")
+      ) {
+        carouselElement.slick("unslick");
+      }
+    };
+  }, []); // Empty dependency array
+
   return (
     <>
       <section className="content" id="partner" data-aos="fade-up">

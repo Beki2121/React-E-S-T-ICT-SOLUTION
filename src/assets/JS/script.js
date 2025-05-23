@@ -76,16 +76,7 @@ jQuery(function ($) {
   });
 
   $(document).ready(function () {
-    // navSearch show/hide
-    function navSearch() {
-      $(".nav-search").on("click", function () {
-        $(".search-block").fadeIn(350);
-      });
-      $(".search-close").on("click", function () {
-        $(".search-block").fadeOut(350);
-      });
-    }
-    navSearch();
+ 
 
     // navbarDropdown
     function navbarDropdown() {
